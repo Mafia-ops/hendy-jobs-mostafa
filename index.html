@@ -22,13 +22,55 @@
       color: var(--text);
       line-height: 1.6;
       padding: 20px 14px;
+      position: relative;
+      min-height: 100vh;
     }
+
+    /* علامة مائية شفافة للوجو في الخلفية لا تعيق القراءة أو الإدخال */
+    .bg-watermark {
+      position: fixed;
+      inset: 0;
+      background-image: url("logo.png");
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-size: min(360px, 72vw);
+      opacity: 0.08;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* لوجو مصغر أعلى الصفحة على الشمال */
+    .top-left-logo {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .top-left-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
     .container {
       max-width: 540px;
       margin: 0 auto;
+      position: relative;
+      z-index: 1;
     }
     .card {
-      background: var(--card);
+      background: rgba(255, 255, 255, 0.96);
       border-radius: 16px;
       padding: 24px 20px;
       box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
@@ -141,9 +183,24 @@
     }
     .wa-btn { background: var(--accent); }
     .call-btn { background: #334155; }
+
+    .prepared-by {
+      margin-top: 16px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--muted);
+      direction: ltr;
+    }
   </style>
 </head>
 <body>
+  <div class="bg-watermark" aria-hidden="true"></div>
+
+  <div class="top-left-logo" title="شركة هندي">
+    <img src="logo.png" alt="لوجو شركة هندي" onerror="this.parentElement.style.display='none';" />
+  </div>
+
   <div class="container">
     <div class="card">
       <div class="header">
@@ -183,11 +240,12 @@
         <div id="statusMsg" class="status"></div>
       </form>
 
-      <!-- غيّر الرقم 201000000000 لرقم التواصل الرسمي -->
       <div class="contact-box">
         <a class="contact-btn wa-btn" href="https://wa.me/201010993502" target="_blank" rel="noopener">واتساب مباشر</a>
         <a class="contact-btn call-btn" href="tel:01275695051">اتصال هاتفي</a>
       </div>
+
+      <div class="prepared-by">prepared by: Eng/Mostafa Iraqi</div>
     </div>
   </div>
 
