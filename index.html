@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تقديم وظائف - شركة هندي</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --primary: #0f4c81;
+      --primary-dark: #093357;
+      --accent: #16a34a;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px 14px;
+    }
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 24px 20px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+      border: 1px solid var(--border);
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .badge {
+      display: inline-block;
+      background: #e0f2fe;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      color: var(--primary-dark);
+    }
+    p.subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .field {
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+    input, select {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-size: 15px;
+      background: #fff;
+      color: var(--text);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.12);
+    }
+    button.submit-btn {
+      width: 100%;
+      padding: 14px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button.submit-btn:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+    button.submit-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+    .status {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      display: none;
+      text-align: center;
+      font-weight: 600;
+    }
+    .status.success {
+      display: block;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+    .status.error {
+      display: block;
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+    .contact-box {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      gap: 10px;
+    }
+    .contact-btn {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      padding: 11px 10px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      color: #fff;
+    }
+    .wa-btn { background: var(--accent); }
+    .call-btn { background: #334155; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="header">
+        <span class="badge">التقديم متاح الآن</span>
+        <h1>نموذج التقديم على الوظائف</h1>
+        <p class="subtitle">سجّل بياناتك بسرعة وسهولة وسنتواصل معك في أقرب وقت</p>
+      </div>
+
+      <form id="jobForm">
+        <div class="field">
+          <label for="name">الاسم الكامل</label>
+          <input type="text" id="name" name="name" placeholder="اكتب اسمك الثلاثي" required />
+        </div>
+
+        <div class="field">
+          <label for="job">الوظيفة المطلوبة</label>
+          <select id="job" name="job" required>
+            <option value="" disabled selected>اختر الوظيفة</option>
+            <option value="مشرف">مشرف</option>
+            <option value="أمين مخزن">أمين مخزن</option>
+            <option value="شيف عمومي">شيف عمومي</option>
+            <option value="طباخ">طباخ</option>
+            <option value="مساعد طباخ">مساعد طباخ</option>
+            <option value="استيوارد">استيوارد</option>
+            <option value="لاندري">لاندري</option>
+            <option value="رومبوي">رومبوي</option>
+            <option value="سفرجي">سفرجي</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="phone">رقم الموبايل</label>
+          <input type="tel" id="phone" name="phone" placeholder="مثال: 010xxxxxxxx" required />
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">إرسال الطلب</button>
+        <div id="statusMsg" class="status"></div>
+      </form>
+
+      <!-- غيّر الرقم 201000000000 لرقم التواصل الرسمي -->
+      <div class="contact-box">
+        <a class="contact-btn wa-btn" href="https://wa.me/201010993502" target="_blank" rel="noopener">واتساب مباشر</a>
+        <a class="contact-btn call-btn" href="tel:01275695051">اتصال هاتفي</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw339By-4jsh3fgBOdc4FzuT2Nra8RCVAKcNs4psZwYqfruAx-1SFG-apQ6YW9EpvG2/exec";
+
+    const form = document.getElementById("jobForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const statusMsg = document.getElementById("statusMsg");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const payload = {
+        name: document.getElementById("name").value.trim(),
+        job: document.getElementById("job").value,
+        phone: document.getElementById("phone").value.trim()
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "جاري الإرسال...";
+      statusMsg.className = "status";
+      statusMsg.style.display = "none";
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        statusMsg.textContent = "تم تسجيل طلبك بنجاح! هنراجع بياناتك ونتواصل معاك.";
+        statusMsg.className = "status success";
+        form.reset();
+      } catch (err) {
+        statusMsg.textContent = "حصلت مشكلة أثناء الإرسال، جرّب تاني أو تواصل معنا مباشرة.";
+        statusMsg.className = "status error";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "إرسال الطلب";
+      }
+    });
+  </script>
+</body>
+</html>
